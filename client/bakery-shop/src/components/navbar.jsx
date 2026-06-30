@@ -1,8 +1,8 @@
 const Navbar = () => {
 
-    // const username = localStorage.getItem("username");
+    const username = localStorage.getItem("username");
     
-    const username = "Karthikeyan"
+    // const username = "Karthikeyan"
     
     return (
 

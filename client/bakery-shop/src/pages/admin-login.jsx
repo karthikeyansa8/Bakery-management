@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import api from "../services/api";
+import { useNavigate } from "react-router-dom";
 
 const AdminLogin = () => {
+    
+    const navigate = useNavigate()
 
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
@@ -28,6 +31,12 @@ const AdminLogin = () => {
 
             console.log(data)
             setSuccess(data)
+
+            localStorage.setItem("id", data.user.id)
+            localStorage.setItem("username", data.user.username)
+            localStorage.setItem("is_superuser", data.user.is_superuser)
+
+            navigate("/dashboard")
 
         } catch (error) {
             console.error(`Error = > ${error}`)

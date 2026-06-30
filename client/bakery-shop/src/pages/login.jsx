@@ -29,7 +29,12 @@ const Login = () => {
 
             console.log(payload)
             setSuccess(data)
-            navigate("dashboard/")
+
+            localStorage.setItem("id", data.user.id)
+            localStorage.setItem("username", data.user.username)
+            localStorage.setItem("is_superuser", data.user.is_superuser)
+
+            navigate("/dashboard")
 
         } catch (error) {
             console.error(`Error = > ${error}`)

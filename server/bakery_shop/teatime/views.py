@@ -122,7 +122,11 @@ class RegisterView(APIView):
  
         refresh = RefreshToken.for_user(user)
         
-        response = Response({'message':'Registered Successfully'}, status=status.HTTP_200_OK)
+        response = Response({'message':'Registered Successfully', "user": {
+        "id": user.id,
+        "username": user.username,
+        "is_superuser": user.is_superuser
+    }}, status=status.HTTP_200_OK)
         
         set_auth_cookies(response = response, access_token=refresh.access_token, refresh_token=refresh)
         
@@ -162,7 +166,11 @@ class Loginview(APIView):
             
         refresh = RefreshToken.for_user(user)
         
-        response = Response({'message' : 'Logged In'}, status=status.HTTP_200_OK)
+        response = Response({'message' : 'Logged In',  "user": {
+        "id": user.id,
+        "username": user.username,
+        "is_superuser": user.is_superuser
+    }}, status=status.HTTP_200_OK)
         
         set_auth_cookies(response=response, access_token=refresh.access_token, refresh_token=refresh)        
         return response
@@ -200,7 +208,11 @@ class AdminLoginview(APIView):
                     
         refresh = RefreshToken.for_user(user)
         
-        response = Response({'message' : 'Logged In'}, status=status.HTTP_200_OK)
+        response = Response({'message' : 'Logged In',  "user": {
+        "id": user.id,
+        "username": user.username,
+        "is_superuser": user.is_superuser
+    }}, status=status.HTTP_200_OK)
         
         set_auth_cookies(response=response, access_token=refresh.access_token, refresh_token=refresh)        
         return response
@@ -399,7 +411,7 @@ class TrackOrderAPIView(APIView):
             .select_related("customer")
             .prefetch_related("items__product")
             .filter(customer=customer)
-            .order_by("-created_at")
+            .order_by("created_at")
         )
 
         if not order:

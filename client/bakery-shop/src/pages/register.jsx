@@ -36,6 +36,11 @@ const Register = () => {
 
             setUsername("")
             setPassword("")
+
+            localStorage.setItem("id", data.user.id)
+            localStorage.setItem("username", data.user.username)
+            localStorage.setItem("is_superuser", data.user.is_superuser)
+            
             navigate("/dashboard")
 
         } catch (error) {

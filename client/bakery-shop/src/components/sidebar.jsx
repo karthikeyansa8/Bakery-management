@@ -5,14 +5,15 @@ const Sidebar = () => {
 
     const navigate = useNavigate();
 
-    // const role = localStorage.getItem("role");
-    const role = "admin";
+    const is_superuser = localStorage.getItem("is_superuser");
+    console.log("is_superuser:", is_superuser);
+    // const role = "admin";
 
     const logout = () => {
 
-        // localStorage.clear();
+        localStorage.clear();
 
-        navigate("/register");
+        navigate("/login");
 
     };
 
@@ -33,7 +34,7 @@ const Sidebar = () => {
                 </NavLink>
 
                 {
-                    role === "admin" && (
+                    is_superuser === "true" && (
                         <NavLink to="/products" className="px-6 py-4 hover:bg-orange-600" >
                             Products
                         </NavLink>)
