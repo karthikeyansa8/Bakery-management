@@ -12,11 +12,14 @@ from django.contrib.auth.models import User
 from tokenize import TokenError
 # Create your views here.
 
+
+
+# For Customer View Products
 class CustomerProductAPIView(APIView):
 
     def get(self, request):
 
-        products = Product.objects.filter(is_available = True)
+        products = Product.objects.filter(is_available = True).order_by("-stock")
         # products = Product.objects.all()
 
         serializer = ProductSerializer( products, many=True)
@@ -24,7 +27,7 @@ class CustomerProductAPIView(APIView):
         return Response(serializer.data)
     
     
-    
+# For Customer Order The product
 class CustomerOrderAPIView(APIView):
 
     @transaction.atomic
@@ -36,7 +39,7 @@ class CustomerOrderAPIView(APIView):
 
         data = serializer.validated_data
         
-
+        
         # Customer DB
         customer_data = data["customer"]
 
@@ -61,23 +64,20 @@ class CustomerOrderAPIView(APIView):
         order.total = data["total"]
 
         order.save()
-        
-        # total = 0
 
-        
         # OrderItem DB
         for item in data["items"]:
 
             product = Product.objects.get(id=item["product"])
 
-            # subtotal = product.price * item["quantity"]
-
             OrderItem.objects.create(order=order,
                                      product=product,
                                      quantity=item["quantity"]
                                      ,price=product.price)
-
-            # total += subtotal
+            
+            product.stock = product.stock - item["quantity"]
+            product.is_available = product.stock > 0
+            product.save()
 
         return Response(
             {
@@ -249,9 +249,10 @@ class TokenRefreshCookieView(APIView):
         return response
     
 
+# Admin and Staff Dashboard
 class DashboardAPIView(APIView):
-    permission_classes = [AllowAny]
-    authentication_classes = []
+    permission_classes = [IsAuthenticated]
+    
 
     def get(self, request):
 
@@ -294,10 +295,11 @@ class DashboardAPIView(APIView):
         })
 
 
+# For only admin for product management
 class ProductAPI(APIView):
     
-    permission_classes = [AllowAny]
-    authentication_classes = []
+    permission_classes = [IsAuthenticated]
+    # authentication_classes = []
     
     def get(self, request):
         products = Product.objects.all().order_by("id")
@@ -341,10 +343,12 @@ class ProductAPI(APIView):
             "message" : "SuccessFully Deleted"
         }, status=status.HTTP_204_NO_CONTENT)
         
-        
+
+
+# For Send the order in the Dashboard
 class OrderAPIView(APIView):
-    permission_classes = [AllowAny]
-    authentication_classes = []
+    permission_classes = [IsAuthenticated]
+    # authentication_classes = []
 
     def get(self, request):
 
@@ -376,7 +380,9 @@ class OrderAPIView(APIView):
             "message": "Status Updated"
 
         })
-        
+    
+    
+# For Customer to track the order
 class TrackOrderAPIView(APIView):
 
     permission_classes = [AllowAny]
@@ -411,7 +417,7 @@ class TrackOrderAPIView(APIView):
             .select_related("customer")
             .prefetch_related("items__product")
             .filter(customer=customer)
-            .order_by("created_at")
+            .order_by("-created_at")
         )
 
         if not order:
