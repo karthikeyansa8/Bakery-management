@@ -2,7 +2,7 @@ import { useCart } from "../context/cartcontext";
 
 const ProductCard = ({ product }) => {
 
-    const {addItem} = useCart()
+    const { addItem } = useCart()
     console.log(product)
 
     return (
@@ -28,6 +28,24 @@ const ProductCard = ({ product }) => {
                     {product.description}
 
                 </p>
+
+                <div className="mt-2">
+
+                    {product.stock === 0 ? (
+
+                        <span className="bg-red-600 text-white text-sm px-3 py-1 rounded-full">
+                            Out of Stock
+                        </span>
+
+                    ) : product.stock <= 5 ? (
+
+                        <span className="bg-yellow-500 text-white text-sm px-3 py-1 rounded-full">
+                            Only {product.stock} left
+                        </span>
+
+                    ) : null}
+
+                </div>
 
                 <div className="flex justify-between items-center mt-5">
 

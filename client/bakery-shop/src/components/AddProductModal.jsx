@@ -49,7 +49,7 @@ const AddProductModal = ({ close, refresh }) => {
                 refresh();
                 close();
                 
-            }, 1500);
+            }, 1000);
 
         }
 

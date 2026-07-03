@@ -56,28 +56,51 @@ class CustomerOrderAPIView(APIView):
             }
 
         )
+        
+        
+        insuffcient_stock = []
+        create_order = True
+        
+        for item in data["items"]:
+            product = Product.objects.get(id = item["product"])
+            if product.stock < item["quantity"]:
+                create_order = False
+                insuffcient_stock.append(product.name)
+                # break
 
         
-        # Order DB
-        order = Order.objects.create( customer=customer)
+        
+        if create_order:
+            # Order DB
+            order = Order.objects.create( customer=customer)
 
-        order.total = data["total"]
+            order.total = data["total"]
 
-        order.save()
+            order.save()
 
-        # OrderItem DB
-        for item in data["items"]:
 
-            product = Product.objects.get(id=item["product"])
+            # OrderItem DB
+            for item in data["items"]:
 
-            OrderItem.objects.create(order=order,
-                                     product=product,
-                                     quantity=item["quantity"]
-                                     ,price=product.price)
+                product = Product.objects.get(id=item["product"])
+
+                OrderItem.objects.create(order=order,
+                                        product=product,
+                                        quantity=item["quantity"]
+                                        ,price=product.price)
+                
+                
+                product.stock = product.stock - item["quantity"]
+                product.is_available = product.stock > 0
+                product.save()
+        else:
+            return Response({
+                "error" : "Stock InSufficient",
+                
+                "insuffcient_stock" : insuffcient_stock
+            },status=status.HTTP_400_BAD_REQUEST)
+                
             
-            product.stock = product.stock - item["quantity"]
-            product.is_available = product.stock > 0
-            product.save()
 
         return Response(
             {

@@ -82,6 +82,7 @@ TEMPLATES = [
 CORS_ALLOWED_ORIGINS = [
 
     "http://localhost:5173",
+    "https://30cjwjrj-5173.inc1.devtunnels.ms",
 
 ]
 

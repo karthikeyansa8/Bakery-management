@@ -9,7 +9,7 @@ export const AuthProvider = ({children}) => {
 
     useEffect(() => {
         api.get('dashboard/')
-        .then((res) => setIsloggin(true))
+        .then((res) => {setIsloggin(true)})
         .catch((error) => {
             console.error("Error fetch", error)
             setIsloggin(false)})

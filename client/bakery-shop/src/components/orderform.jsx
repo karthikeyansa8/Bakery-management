@@ -15,7 +15,7 @@ const OrderModal = ({ isOpen, onClose }) => {
     const [phone, setPhone] = useState('')
     const [address, setAddress] = useState('')
     const [success, setSuccess] = useState('')
-    const [error, setError] = useState('')
+    const [error, setError] = useState()
 
     // const handleChange = (e) => {
 
@@ -67,8 +67,10 @@ const OrderModal = ({ isOpen, onClose }) => {
             }, 1500);
 
         } catch (error) {
-            console.error(`Error => ${error}`)
-            setError("Order Failed")
+            console.error(`Order Error => ${error}`)
+            setError(error.response.data.insuffcient_stock ?
+                `${error.response.data.insuffcient_stock} -> InSufficent Stock`: 
+                "Order Failed" )
         } finally {
             // setFormData({})
 

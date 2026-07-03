@@ -17,7 +17,7 @@ const Navbar = () => {
             <div>
 
                 Welcome, <span className="font-bold ml-2">
-                    {username} </span>
+                    {username?.toUpperCase()} </span>
 
             </div>
 

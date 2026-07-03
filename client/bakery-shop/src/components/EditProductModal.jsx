@@ -54,7 +54,7 @@ const EditProductModal = ({ product, close, refresh }) => {
    
                close();
             
-           }, 1500);
+           }, 1000);
 
         }
 
