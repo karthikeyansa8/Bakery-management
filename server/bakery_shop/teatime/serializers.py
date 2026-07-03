@@ -4,12 +4,24 @@ from django.contrib.auth.models import User
 
 class ProductSerializer(serializers.ModelSerializer):
     
-
+    image  = serializers.SerializerMethodField()
+    
     class Meta:
         model = Product
 
         fields = "__all__"
 
+    def get_image(self, obj):
+        
+        if obj.image:
+            return obj.image.url.replace("http://", "https://")
+        return None
+
+class ProductWriteSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Product
+        fields = "__all__"
 
 class OrderItemSerializer(serializers.Serializer):
 

@@ -10,6 +10,10 @@ const EditProductModal = ({ product, close, refresh }) => {
     const [price, setPrice] = useState(product.price);
     const [stock, setStock] = useState(product.stock);
     const [image, setImage] = useState(null);
+    const [success, setSuccess] = useState("")
+    const [error, setError] = useState("")
+    const [loading, setLoading] = useState(false)
+
 
     const handleSubmit = async (e) => {
 
@@ -31,8 +35,8 @@ const EditProductModal = ({ product, close, refresh }) => {
         // }
 
         try {
-
-            await api.put(`admin-product/${product.id}/`, formData,
+            setLoading(true)
+            const response =   await api.put(`admin-product/${product.id}/`, formData,
                 {
                     withCredentials: true,
                     headers: {
@@ -41,16 +45,27 @@ const EditProductModal = ({ product, close, refresh }) => {
                 }
             )
 
-            refresh();
+            const data = await response.data
+            console.log(data)
+            setSuccess(data)
 
-            close();
+           setTimeout(() => {
+               refresh();
+   
+               close();
+            
+           }, 1500);
 
         }
 
         catch (error) {
 
             console.log(error);
+            setError(error.response.data)
+             setLoading(false)
 
+        }finally{
+             setLoading(false)
         }
 
     };
@@ -116,6 +131,17 @@ const EditProductModal = ({ product, close, refresh }) => {
                         onChange={(e) => setImage(e.target.files[0])}
                     />
 
+                    <div>
+                        {success && (
+                        <p className="text-green-600">{success.message}</p>
+                    )}
+
+                    {error && (
+                        <p className="text-red-600">{error.error}</p>
+                    )}
+
+                    </div>
+
                     <div className="flex justify-end gap-3">
 
                         <button
@@ -129,8 +155,9 @@ const EditProductModal = ({ product, close, refresh }) => {
                         <button
                             type="submit"
                             className="bg-blue-500 text-white px-5 py-2 rounded-lg"
+                            disabled = {loading}
                         >
-                            Update
+                           {loading?"Loading..":"Update"}
                         </button>
 
                     </div>

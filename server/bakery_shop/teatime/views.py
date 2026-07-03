@@ -1,7 +1,7 @@
 from django.shortcuts import get_object_or_404, render
 from rest_framework.views import APIView
 from .models import  Order, OrderItem, Customer , Product
-from .serializers import AdminOrderSerializer, LoginSerializer, ProductSerializer, OrderItemSerializer, OrderSerializer, RegisterSerializer, TrackOrderSerializer
+from .serializers import AdminOrderSerializer, LoginSerializer, ProductSerializer, OrderItemSerializer, OrderSerializer, ProductWriteSerializer, RegisterSerializer, TrackOrderSerializer
 from rest_framework.response import Response
 from rest_framework import status
 from django.db import transaction
@@ -315,7 +315,7 @@ class ProductAPI(APIView):
             
         except Exception as e:
             print(e)
-            raise
+            return Response({"error" : "Added Failed"}, status=status.HTTP_400_BAD_REQUEST)
             
             
         return Response({ 'message' : "Product Added" } , status=status.HTTP_201_CREATED)
@@ -324,12 +324,12 @@ class ProductAPI(APIView):
         
         try:
             product = get_object_or_404(Product, id=p_id)
-            serializer = ProductSerializer(product, data = request.data, partial = True)
+            serializer = ProductWriteSerializer(product, data = request.data, partial = True)
             serializer.is_valid(raise_exception=True)
             serializer.save()
-            
-        except:
-            
+
+        except Exception as e:
+            print(str(e))
             return Response({"error" : "Update Failed"}, status=status.HTTP_400_BAD_REQUEST)
         
         return Response({

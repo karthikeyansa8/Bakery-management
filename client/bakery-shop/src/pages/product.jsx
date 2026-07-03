@@ -128,7 +128,7 @@ const Products = () => {
 
                                         <img
 
-                                            src={`http://127.0.0.1:8000${product.image}`}
+                                            src={product.image}
 
                                             alt={product.name}
 

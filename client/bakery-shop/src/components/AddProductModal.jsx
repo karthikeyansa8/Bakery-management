@@ -10,6 +10,9 @@ const AddProductModal = ({ close, refresh }) => {
     const [price, setPrice] = useState("");
     const [stock, setStock] = useState("");
     const [image, setImage] = useState(null);
+    const [success, setSuccess] = useState("")
+    const [error, setError] = useState("")
+    const [loading, setLoading] = useState(false)
 
     const handleSubmit = async (e) => {
 
@@ -25,8 +28,9 @@ const AddProductModal = ({ close, refresh }) => {
         if (image) formData.append("image", image);
 
         try {
+            setLoading(true)
 
-            await api.post("admin-product/", formData,
+            const response = await api.post("admin-product/", formData,
 
                 {
                     withCredentials: true,
@@ -37,15 +41,26 @@ const AddProductModal = ({ close, refresh }) => {
 
             );
 
-            refresh();
-            close();
+            const data = await response.data
+
+            setSuccess(data)
+
+            setTimeout(() => {
+                refresh();
+                close();
+                
+            }, 1500);
 
         }
 
         catch (error) {
 
             console.log(error);
+            setError(error.response.data)
+            setLoading(false)
 
+        }finally{
+            setLoading(false)
         }
 
     };
@@ -117,6 +132,18 @@ const AddProductModal = ({ close, refresh }) => {
                         className="w-full"
                     />
 
+
+                     <div>
+                        {success && (
+                        <p className="text-green-600">{success.message}</p>
+                    )}
+
+                    {error && (
+                        <p className="text-red-600">{error.error}</p>
+                    )}
+
+                    </div>
+
                     <div className="flex justify-end gap-3">
 
                         <button
@@ -130,8 +157,9 @@ const AddProductModal = ({ close, refresh }) => {
                         <button
                             type="submit"
                             className="bg-orange-500 text-white px-5 py-2 rounded-lg"
+                            disabled = {loading}
                         >
-                            Save
+                            {loading ? "Loading..." : "Save"}
                         </button>
 
                     </div>

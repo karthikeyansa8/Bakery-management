@@ -1,4 +1,5 @@
 from django.db import models
+from cloudinary.models import CloudinaryField
 
 # Create your models here.
 
@@ -34,7 +35,7 @@ class Product(models.Model):
     name = models.CharField(max_length=100)
     category = models.CharField(max_length=20,choices=CATEGORY_CHOICES)
     description = models.TextField()
-    image = models.ImageField(upload_to="products/" , null=True, blank=True)
+    image = CloudinaryField('image' , folder = 'Product_images', null = True, blank = True)
     price = models.DecimalField(max_digits=10,decimal_places=2)
     stock = models.PositiveIntegerField(default=0)
     is_available = models.BooleanField(default=True)

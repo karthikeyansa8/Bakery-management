@@ -3,13 +3,14 @@ import { useCart } from "../context/cartcontext";
 const ProductCard = ({ product }) => {
 
     const {addItem} = useCart()
+    console.log(product)
 
     return (
 
         <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition duration-300">
 
             <img
-                src={`http://127.0.0.1:8000/${product.image}`}
+                src={product.image}
                 alt={product.name}
                 className="h-52 w-full object-cover"
             />
