@@ -1,8 +1,10 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import api from "../services/api";
+import { useAuth } from "../context/AuthContext";
 
 const Sidebar = () => {
 
+    const {setIsloggin} = useAuth()
     const navigate = useNavigate();
 
     const is_superuser = localStorage.getItem("is_superuser");
@@ -11,7 +13,18 @@ const Sidebar = () => {
 
     const logout = () => {
 
+        try{
+            const response = api.post('logout/')
+
+            const data = response.data
+
+        }catch(error){
+            console.error("Logout", error)
+        }
+
         localStorage.clear();
+
+        setIsloggin(false)
 
         navigate("/login");
 

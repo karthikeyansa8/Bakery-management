@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
-
+import { useAuth } from "../context/AuthContext";
 
 const Register = () => {
-
+    const {setIsloggin} = useAuth()
     const navigate = useNavigate()
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
@@ -41,6 +41,7 @@ const Register = () => {
             localStorage.setItem("username", data.user.username)
             localStorage.setItem("is_superuser", data.user.is_superuser)
             
+            setIsloggin(true)
             navigate("/dashboard")
 
         } catch (error) {

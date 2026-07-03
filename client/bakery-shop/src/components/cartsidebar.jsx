@@ -14,7 +14,6 @@ const CartSidebar = ({ openOrderModal }) => {
         
 
         <div className="bg-white rounded-xl shadow-lg p-5 sticky top-6">
-                <NavLink to = "/trackorder">Track your order</NavLink>
 
             <h2 className="text-2xl font-bold mb-5">
                 🛒 Your Cart

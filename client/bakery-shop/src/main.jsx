@@ -4,6 +4,9 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { CartProvider } from './context/cartcontext.jsx'
+import { AuthProvider } from './context/AuthContext.jsx'
+import Publicrouter from './components/publicrouter.jsx'
+import Privaterouter from './components/privaterouter.jsx'
 import Register from './pages/register.jsx'
 import Login from './pages/login.jsx'
 import AdminLogin from './pages/admin-login.jsx'
@@ -12,31 +15,38 @@ import Dashboard from './pages/dashboard.jsx'
 import Products from './pages/product.jsx'
 import Orders from './pages/orders.jsx'
 import TrackOrder from './pages/trackorder.jsx'
+import CustomerHome from './pages/customerpage.jsx'
 
 createRoot(document.getElementById('root')).render(
   // <StrictMode>
   <BrowserRouter>
-    <CartProvider>
-      <Routes>
-        <Route path='/Home' element={<App />} errorElement={<div>Page not found</div>} />
-        <Route path='/register' element={<Register />} errorElement={<div>Page not found</div>} />
-        <Route path='/login' element={<Login />} errorElement={<div>Page not found</div>} />
-        <Route path='/adminlog' element={<AdminLogin />} errorElement={<div>Page not found</div>} />
-        <Route path='/trackorder' element={<TrackOrder />} errorElement={<div>Page not found</div>} />
-      </Routes>
-    </CartProvider>
-    <Routes>
-      <Route element={<DashboardLayout />}>
+    <AuthProvider>
+      <CartProvider>
+        <Routes>
 
-        <Route path="/dashboard" element={<Dashboard />} />
+          {/* Customer */}
+          <Route path='/Home' element={<CustomerHome />} errorElement={<div>Page not found</div>} />
+          <Route path='/trackorder' element={<TrackOrder />} errorElement={<div>Page not found</div>} />
+          
+          {/*Public  */}
+          <Route path='/register' element={<Publicrouter><Register /></Publicrouter>} errorElement={<div>Page not found</div>} />
+          <Route path='/login' element={<Publicrouter><Login /></Publicrouter>} errorElement={<div>Page not found</div>} />
+          <Route path='/adminlog' element={<Publicrouter><AdminLogin /></Publicrouter>} errorElement={<div>Page not found</div>} />
 
-        <Route path="/products" element={<Products />} />
+          {/* Private */}
+          <Route element={<Privaterouter><DashboardLayout /></Privaterouter>}>
 
-        <Route path="/orders" element={<Orders />} />
+            <Route path="/dashboard" element={<Dashboard />} />
 
-      </Route>
-    </Routes>
+            <Route path="/products" element={<Products />} />
 
-  </BrowserRouter>
+            <Route path="/orders" element={<Orders />} />
+
+          </Route>
+        </Routes>
+      </CartProvider>
+    </AuthProvider>
+
+  </BrowserRouter >
   // </StrictMode>,
 )

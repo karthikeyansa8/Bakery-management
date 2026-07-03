@@ -14,6 +14,8 @@ const OrderModal = ({ isOpen, onClose }) => {
     const [name, setName] = useState('')
     const [phone, setPhone] = useState('')
     const [address, setAddress] = useState('')
+    const [success, setSuccess] = useState('')
+    const [error, setError] = useState('')
 
     // const handleChange = (e) => {
 
@@ -48,6 +50,7 @@ const OrderModal = ({ isOpen, onClose }) => {
 
             const data = await response.data
             console.log(data.message, data.order_id)
+            setSuccess(data)
             // console.log(data)
 
             setMessage(false)
@@ -57,9 +60,15 @@ const OrderModal = ({ isOpen, onClose }) => {
             setAddress("")
 
             setCartItems([])
+            
+            setTimeout(() => {
+                onClose()
+                
+            }, 1500);
 
         } catch (error) {
             console.error(`Error => ${error}`)
+            setError("Order Failed")
         } finally {
             // setFormData({})
 
@@ -163,6 +172,14 @@ const OrderModal = ({ isOpen, onClose }) => {
                         />
 
                     </div>
+
+                    {success && (
+                        <p className="text-green-600">{success.message}</p>
+                    )}
+
+                    {error && (
+                        <p className="text-red-600">{error}</p>
+                    )}
 
                     <div className="flex justify-end gap-3">
 
