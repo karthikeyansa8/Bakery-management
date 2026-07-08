@@ -332,7 +332,7 @@ class ProductAPI(APIView):
     def post(self, request):
         
         try:
-            product_created = ProductSerializer(data = request.data)
+            product_created = ProductWriteSerializer(data = request.data)
             product_created.is_valid(raise_exception=True)
             product_created.save( is_available = product_created.validated_data["stock"] > 0)
             

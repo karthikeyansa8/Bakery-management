@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+
+  backend:
+
+    build:
+      context: ./server/bakery_shop
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./server/bakery_shop:/app
+
+    env_file:
+      - ./server/bakery_shop/.env
+
+    depends_on:
+      - db
+
+  frontend:
+
+    build:
+      context: ./client/bakery-shop
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./client/bakery-shop:/app
+      - /app/node_modules
+
+    depends_on:
+      - backend
+
+  db:
+
+    image: postgres:17
+
+    restart: always
+
+    environment:
+      POSTGRES_DB: Bakery
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Karthi39!
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
