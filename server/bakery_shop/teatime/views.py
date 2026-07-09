@@ -349,7 +349,7 @@ class ProductAPI(APIView):
             product = get_object_or_404(Product, id=p_id)
             serializer = ProductWriteSerializer(product, data = request.data, partial = True)
             serializer.is_valid(raise_exception=True)
-            serializer.save()
+            serializer.save( is_available = serializer.validated_data["stock"] > 0)
 
         except Exception as e:
             print(str(e))

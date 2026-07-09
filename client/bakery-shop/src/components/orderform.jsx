@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "../context/cartcontext";
 import api from "../services/api";
-
+import { useNavigate } from "react-router-dom";
 
 const OrderModal = ({ isOpen, onClose }) => {
+    const navigate = useNavigate()
     const [message, setMessage] = useState(true)
     const { total, cartItems ,setCartItems} = useCart()
     // const [formData, setFormData] = useState({
@@ -63,9 +64,9 @@ const OrderModal = ({ isOpen, onClose }) => {
             
             setTimeout(() => {
                 onClose()
-                
-            }, 1500);
-
+            }, 1000);
+            
+            navigate("/home")
         } catch (error) {
             console.error(`Order Error => ${error}`)
             setError(error.response.data.insuffcient_stock ?

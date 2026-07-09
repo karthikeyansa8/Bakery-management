@@ -88,12 +88,14 @@ const AddProductModal = ({ close, refresh }) => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         className="w-full border rounded-lg p-3"
+                        required
                     />
 
                     <select
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
                         className="w-full border rounded-lg p-3"
+                        required
                     >
                         <option value="">Select Category</option>
                         <option value="Cake">Cake</option>
@@ -108,6 +110,7 @@ const AddProductModal = ({ close, refresh }) => {
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                         className="w-full border rounded-lg p-3"
+                        required
                     />
 
                     <input
@@ -116,6 +119,7 @@ const AddProductModal = ({ close, refresh }) => {
                         value={price}
                         onChange={(e) => setPrice(e.target.value)}
                         className="w-full border rounded-lg p-3"
+                        required
                     />
 
                     <input
@@ -124,6 +128,7 @@ const AddProductModal = ({ close, refresh }) => {
                         value={stock}
                         onChange={(e) => setStock(e.target.value)}
                         className="w-full border rounded-lg p-3"
+                        required
                     />
 
                     <input
