@@ -4,6 +4,8 @@ services:
 
   backend:
 
+    image: karthi39/bakery-backend:latest
+
     build:
       context: ./server/bakery_shop
 
@@ -20,6 +22,8 @@ services:
       - db
 
   frontend:
+
+    image: karthi39/bakery-frontend:latest
 
     build:
       context: ./client/bakery-shop
